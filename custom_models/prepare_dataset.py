@@ -36,7 +36,7 @@ class SpeechDataset(Dataset):
                     if row["speaker"] not in speakers:
                         continue
 
-                self.samples.append({"file": row["file"], "speaker": row["speaker"],"text": row["text"].lower().strip()})
+                self.samples.append({"file": row["file"], "speaker": row["speaker"], "language": row["language"],"text": row["text"].lower().strip()})
 
         # Remove missing files
         original_count = len(self.samples)
@@ -88,7 +88,7 @@ class SpeechDataset(Dataset):
         if mel.shape[0] < minimum_frames:
             raise ValueError(f"Audio too short for CTC target: {sample['file']}")
 
-        return {"mel": mel, "target": target, "text": sample["text"], "speaker": sample["speaker"], "file": sample["file"]}
+        return {"mel": mel, "target": target, "text": sample["text"], "speaker": sample["speaker"], "language": sample["language"], "file": sample["file"]}
 
 # Normalize and organize Batches
 def collate_fn(batch):
@@ -102,6 +102,7 @@ def collate_fn(batch):
     target_lengths = []
     texts = []
     speakers = []
+    languages = []
     filenames = []
 
     # Fill collector lists from batch items
@@ -118,6 +119,8 @@ def collate_fn(batch):
 
         speakers.append(item["speaker"])
 
+        languages.append(item["language"])
+
         filenames.append(item["file"])
 
     # Pad all mels
@@ -130,4 +133,4 @@ def collate_fn(batch):
     input_lengths = torch.tensor(input_lengths, dtype=torch.long)
     target_lengths = torch.tensor(target_lengths, dtype=torch.long)
 
-    return {"mels": mels, "targets": targets, "input_lengths": input_lengths, "target_lengths": target_lengths, "texts": texts, "speakers": speakers, "filenames": filenames}
+    return {"mels": mels, "targets": targets, "input_lengths": input_lengths, "target_lengths": target_lengths, "texts": texts, "speakers": speakers, "languages": languages, "filenames": filenames}

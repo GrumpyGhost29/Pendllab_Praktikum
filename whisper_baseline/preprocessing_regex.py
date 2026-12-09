@@ -6,7 +6,6 @@ def normalize_text(text):
     text = text.lower()
     text = remove_punctuation(text)
 
-    text = correct_numbers(text)
     text = correct_ba_eo(text)
     text = correct_moly(text)
     text = correct_ly(text)
@@ -20,24 +19,24 @@ def remove_punctuation(text):
         for char in text
     )
 
+
 def correct_numbers(text):
-    numbers = {
-        "2": "zwei",
-        "3": "drei",
-        "4": "vier",
-        "5": "fünf",
-        "6": "sechs",
-        "7": "sieben",
-        "8": "acht",
-        "9": "neun",
+    corrections = {
+        "zwei": "2",
+        "drei": "3",
+        "vier": "4",
+        "fünf": "5",
+        "sechs": "6",
+        "sieben": "7",
+        "acht": "8",
+        "neun": "9",
     }
 
     return re.sub(
-        r"\b[2-9]\b",
-        lambda m: numbers[m.group()],
+        r"\b(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun)\b",
+        lambda m: corrections[m.group()],
         text
     )
-
 
 def correct_ba_eo(text):
     corrections = {

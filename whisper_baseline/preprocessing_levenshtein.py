@@ -6,13 +6,15 @@ import re
 def normalize_text(text):
     text = text.lower()
     text = remove_punctuation(text)
-    text = correct_numbers(text)
     text = replace_false_joins(text)
+    text = replace_false_joins_digit(text)
     vocab = ["zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun",
+            "2", "3", "4", "5", "6", "7", "8", "9",
             "eo", "ba", "ndb", "moly", "mo",
             "ly", "klein", "mittel", "gross", "mag", "lyklein", "lymittel", "lygross", "lymag",
             "het", "tox", "stab", "met", "hettox", "hetstab", "hetmet"]
     text = replace_with_closest_match(text, vocab)
+    text = correct_numbers(text)
     text = replace_false_splits(text)
 
     return text
@@ -41,12 +43,13 @@ def replace_false_splits(text):
     )
 
 def replace_false_joins(text):
-    number_words = (
-        "zwei", "drei", "vier", "fünf",
-        "sechs", "sieben", "acht", "neun"
-    )
+    number_words = ("zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun")
     pattern = r"\b(" + "|".join(number_words) + r")\s*"
 
     return re.sub(pattern, r"\1 ", text).strip()
+def replace_false_joins_digit(text):
+    pattern = r"\s*([2-9])\s*"
+
+    return re.sub(pattern, r" \1 ", text).strip()
 
 

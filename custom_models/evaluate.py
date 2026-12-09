@@ -75,6 +75,7 @@ with torch.inference_mode():
         reference_text = batch["texts"][0]
         filename = batch["filenames"][0]
         speaker = batch["speakers"][0]
+        language = batch["languages"][0]
 
         synchronize()
         start = time.perf_counter()
@@ -108,6 +109,7 @@ with torch.inference_mode():
         transcripts.append({
             "filename": filename,
             "speaker": speaker,
+            "language": language,
             "wer": metrics.wer,
             "exact accuracy": exact,
             "rtf": rtf,
@@ -124,6 +126,7 @@ with torch.inference_mode():
                 fieldnames=[
                     "filename",
                     "speaker",
+                    "language",
                     "wer",
                     "exact accuracy",
                     "rtf",
