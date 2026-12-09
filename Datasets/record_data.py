@@ -1,8 +1,10 @@
 # -*- coding: iso-8859-1 -*-
 
 import csv
+import os
 import time
 from pathlib import Path
+import pandas as pd
 import sounddevice as sd
 import soundfile as sf
 import numpy as np
@@ -76,13 +78,16 @@ def main():
     print(sd.default.device)
     print()
 
-    speaker_id = input("Enter speaker ID: ").strip()
-    while not speaker_id:
-        print("Speaker ID cannot be empty.")
-        speaker_id = input("Enter speaker ID: ").strip()
-    print()
-    print(f"Selected: {speaker_id}")
-    print()
+    speaker_num = 1
+
+    if os.path.exists(CSV_FILE):
+        df = pd.read_csv(CSV_FILE)
+
+        if not df.empty:
+            speaker_num = int(df.iloc[-1]["speaker_id"].split("_")[-1]) + 1
+
+    speaker_id = f"speaker_{speaker_num}"
+    print(f"registered new session as {speaker_id}")
 
     while True:
         phrase = get_script()
