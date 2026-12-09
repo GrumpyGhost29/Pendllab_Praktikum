@@ -6,7 +6,7 @@ COMMANDS = ["het", "ly", "mo", "eo", "ba", "ndb", "hettox", "hetstab", "hetmet",
             "lyklein", "lymittel", "lygross", "lymag", "moly"]
 
 # NUMBER SET
-NUMBERS = ["zwei", "drei", "vier", "fünf"]
+NUMBERS = ["2", "3", "4", "5"]
 
 # HELPER FUNCTION TO GENERATE NORMAL COMMAND
 def generate_item():
