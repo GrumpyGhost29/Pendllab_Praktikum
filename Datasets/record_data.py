@@ -28,7 +28,7 @@ def prepare_directories():
 
         with open(CSV_FILE, "w", newline="", encoding="ISO-8859-1") as f:
             writer = csv.writer(f)
-            writer.writerow(["file", "speaker", "text"])
+            writer.writerow(["file", "speaker", "language", "text"])
 
 # AUTOMATICALLY GENERATE FILENAME WITH UNIQUE ID
 def get_next_filename():
@@ -37,10 +37,10 @@ def get_next_filename():
     return f"recording_{number:05d}.wav"
 
 # AUTOMATICALLY SAVE CSV DATA
-def save_transcript(filename, speaker_id, transcript):
+def save_transcript(filename, speaker_id, language, transcript):
     with open(CSV_FILE, "a", newline="", encoding="ISO-8859-1") as f:
         writer = csv.writer(f)
-        writer.writerow([filename, speaker_id, transcript])
+        writer.writerow([filename, speaker_id, language, transcript])
 
 # RECORD
 def record_audio():
@@ -84,10 +84,17 @@ def main():
         df = pd.read_csv(CSV_FILE)
 
         if not df.empty:
-            speaker_num = int(df.iloc[-1]["speaker_id"].split("_")[-1]) + 1
+            speaker_num = int(df.iloc[-1]["speaker"].split("_")[-1]) + 1
 
     speaker_id = f"speaker_{speaker_num}"
-    print(f"registered new session as {speaker_id}")
+
+    language = input("Please enter your language id:")
+
+    while language not in {"de", "en"}:
+        print("Language id not recognised. Must be one of: de, en")
+        language = input("Please enter your language id:")
+
+    print(f"registered new session as {speaker_id} with language {language}")
 
     while True:
         phrase = get_script()
@@ -122,7 +129,7 @@ def main():
         path = OUTPUT_DIR / filename
         sf.write(path, audio, SAMPLE_RATE, subtype="PCM_16")
 
-        save_transcript(filename, speaker_id, phrase)
+        save_transcript(filename, speaker_id, language, phrase)
         print()
         print(f"Saved: {filename}")
         print(f"Text:  {phrase}")
